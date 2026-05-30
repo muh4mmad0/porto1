@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Muhammad | BLU3N0IR — Cybersecurity Student & Aspiring Ethical Hacker">
+<meta name="theme-color" content="#080b10">
+<title>BLU3N0IR // Muhammad</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════════════════════ */
+:root {
+  --bg:         #06090f;
+  --bg2:        #0a0e16;
+  --surface:    #0d1117;
+  --surface2:   #111820;
+  --border:     #1a2535;
+  --border2:    #243044;
+  --accent:     #00d4ff;
+  --accent-dim: rgba(0,212,255,.15);
+  --accent-glow:rgba(0,212,255,.4);
+  --green:      #00ff88;
+  --green-dim:  rgba(0,255,136,.12);
+  --amber:      #ffb347;
+  --text:       #c9d1d9;
+  --text-muted: #58697c;
+  --text-faint: #2e3d4f;
+  --font-mono:  'Fira Code', monospace;
+  --font-body:  'Inter', sans-serif;
+  --nav-h:      64px;
+  --max-w:      1100px;
+  --radius:     2px;
+  --trans:      .25s ease;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+a { color: var(--accent); text-decoration: none; transition: color var(--trans); }
+a:hover { color: var(--green); }
+::selection { background: var(--accent); color: var(--bg); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); }
+
+/* Grid overlay (subtle, background only) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--text-faint) 1px, transparent 1px),
+    linear-gradient(90deg, var(--text-faint) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: .25;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════════════════ */
+#nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: rgba(6,9,15,.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  z-index: 1000;
+  transition: box-shadow var(--trans);
+}
+#nav.scrolled { box-shadow: 0 0 40px rgba(0,212,255,.08); }
+.nav-logo {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: .1em;
+}
+.nav-logo span { color: var(--text-muted); font-weight: 300; }
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  color: var(--text-muted);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  position: relative;
+  transition: color var(--trans);
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0; right: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform var(--trans);
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+/* Mobile nav */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: .3rem;
+}
+.nav-toggle span {
+  display: block;
+  width: 24px; height: 2px;
+  background: var(--accent);
+  transition: transform var(--trans);
+}
+
+@media(max-width: 700px) {
+  .nav-toggle { display: flex; }
+  .nav-links {
+    position: fixed;
+    top: var(--nav-h); left: 0; right: 0;
+    background: rgba(6,9,15,.97);
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    gap: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    transform: translateY(-110%);
+    transition: transform .35s ease;
+  }
+  .nav-links.open { transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SECTION WRAPPERS
+═══════════════════════════════════════════════════════════ */
+section {
+  position: relative;
+  z-index: 1;
+  padding: 6rem 2rem;
+}
+.container { max-width: var(--max-w); margin: 0 auto; }
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  color: var(--accent);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  margin-bottom: .5rem;
+}
+.section-title {
+  font-family: var(--font-mono);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px; left: 0;
+  width: 48px; height: 2px;
+  background: var(--accent);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: var(--nav-h);
+  overflow: hidden;
+}
+
+/* Animated background orb */
+#hero::before {
+  content: '';
+  position: absolute;
+  top: 20%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(0,212,255,.06) 0%, transparent 65%);
+  animation: orb-pulse 8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes orb-pulse {
+  0%,100% { transform: translate(-50%,-50%) scale(1); opacity: .6; }
+  50%      { transform: translate(-50%,-50%) scale(1.2); opacity: 1; }
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4rem;
+}
+@media(max-width:768px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  color: var(--accent);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 30px; height: 1px;
+  background: var(--accent);
+}
+
+.hero-h1 {
+  font-family: var(--font-mono);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: .5rem;
+}
+.hero-alias {
+  font-family: var(--font-mono);
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  font-weight: 300;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.hero-alias .cursor {
+  display: inline-block;
+  width: 3px; height: 1em;
+  background: var(--accent);
+  animation: blink .75s step-end infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 540px;
+  margin-bottom: 2.5rem;
+  line-height: 1.8;
+}
+.hero-sub strong { color: var(--text); font-weight: 400; }
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  padding: .85rem 2rem;
+  background: var(--accent);
+  color: var(--bg);
+  border: 1px solid var(--accent);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--trans), box-shadow var(--trans);
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+.btn-primary:hover {
+  background: transparent;
+  color: var(--accent);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+.btn-outline {
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  padding: .85rem 2rem;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border2);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--trans), border-color var(--trans);
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+.btn-outline:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Terminal visual */
+.hero-visual {
+  width: 320px;
+}
+.terminal {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  box-shadow: 0 0 60px rgba(0,212,255,.1), 0 40px 80px rgba(0,0,0,.4);
+}
+.terminal-bar {
+  background: var(--surface2);
+  padding: .65rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  border-bottom: 1px solid var(--border);
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot-r { background: #ff5f57; }
+.dot-y { background: #ffbd2e; }
+.dot-g { background: #28ca42; }
+.terminal-title {
+  flex: 1;
+  text-align: center;
+  font-size: .65rem;
+  color: var(--text-muted);
+  letter-spacing: .1em;
+}
+.terminal-body { padding: 1.25rem; line-height: 2; }
+.t-prompt { color: var(--green); }
+.t-cmd { color: var(--text); }
+.t-out { color: var(--text-muted); font-size: .72rem; }
+.t-accent { color: var(--accent); }
+.t-amber { color: var(--amber); }
+
+/* Scroll indicator */
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .4rem;
+  font-family: var(--font-mono);
+  font-size: .65rem;
+  color: var(--text-muted);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  animation: hint-fade 3s ease-in-out infinite;
+}
+.scroll-hint::after {
+  content: '';
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--text-muted), transparent);
+  animation: scroll-line 1.5s ease-in-out infinite;
+}
+@keyframes hint-fade { 0%,100%{opacity:.4} 50%{opacity:1} }
+@keyframes scroll-line { 0%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1)} 100%{transform:scaleY(0);transform-origin:bottom} }
+
+/* ═══════════════════════════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════════════════════════ */
+#about { background: var(--bg2); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+@media(max-width:768px) { .about-grid { grid-template-columns:1fr; gap:2rem; } }
+
+.about-text p {
+  color: var(--text-muted);
+  margin-bottom: 1.2rem;
+  line-height: 1.9;
+}
+.about-text p strong { color: var(--accent); font-weight: 500; }
+
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  padding: 1.2rem 1.5rem;
+  transition: border-color var(--trans), box-shadow var(--trans);
+}
+.stat-card:hover {
+  border-left-color: var(--green);
+  box-shadow: -4px 0 16px rgba(0,255,136,.1);
+}
+.stat-card .num {
+  font-family: var(--font-mono);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+.stat-card .label {
+  font-size: .75rem;
+  color: var(--text-muted);
+  margin-top: .3rem;
+  letter-spacing: .05em;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SKILLS
+═══════════════════════════════════════════════════════════ */
+#skills { background: var(--bg); }
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.2rem;
+}
+.skill-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--trans), transform var(--trans), box-shadow var(--trans);
+  cursor: default;
+}
+.skill-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s ease;
+}
+.skill-card:hover {
+  border-color: var(--border2);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(0,0,0,.3);
+}
+.skill-card:hover::before { transform: scaleX(1); }
+
+.skill-icon {
+  font-size: 1.4rem;
+  margin-bottom: .8rem;
+  display: block;
+}
+.skill-name {
+  font-family: var(--font-mono);
+  font-size: .95rem;
+  color: var(--text);
+  font-weight: 600;
+  margin-bottom: .3rem;
+}
+.skill-category {
+  font-size: .72rem;
+  color: var(--accent);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: .8rem;
+}
+.skill-desc {
+  font-size: .82rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.skill-bar {
+  margin-top: 1rem;
+  background: var(--bg);
+  height: 3px;
+  border-radius: 1px;
+  overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--green));
+  border-radius: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s ease;
+}
+.skill-card.visible .skill-bar-fill { transform: scaleX(1); }
+
+/* ═══════════════════════════════════════════════════════════
+   CYBER PROFILES
+═══════════════════════════════════════════════════════════ */
+#profiles { background: var(--bg2); }
+.profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+.profile-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--trans), transform var(--trans);
+  display: block;
+}
+.profile-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at bottom right, var(--accent-dim), transparent 60%);
+  opacity: 0;
+  transition: opacity .35s;
+  pointer-events: none;
+}
+.profile-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+.profile-card:hover::after { opacity: 1; }
+.profile-card:hover .profile-name { color: var(--accent); }
+
+.profile-platform {
+  font-family: var(--font-mono);
+  font-size: .65rem;
+  color: var(--text-muted);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.profile-platform::before {
+  content: '';
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+}
+.profile-name {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: .5rem;
+  transition: color var(--trans);
+}
+.profile-handle {
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  color: var(--text-muted);
+}
+.profile-arrow {
+  position: absolute;
+  bottom: 1.5rem; right: 1.5rem;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  transition: color var(--trans), transform var(--trans);
+}
+.profile-card:hover .profile-arrow {
+  color: var(--accent);
+  transform: translate(3px, -3px);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════════════════════ */
+#contact { background: var(--bg2); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+@media(max-width:768px) { .contact-grid { grid-template-columns:1fr; gap:2rem; } }
+
+.contact-blurb {
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 1.5rem;
+}
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+}
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: border-color var(--trans), background var(--trans), color var(--trans);
+}
+.contact-link:hover {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+.contact-link-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.contact-link-label {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  display: block;
+}
+.contact-link-val {
+  font-size: .9rem;
+  color: inherit;
+}
+
+/* Terminal contact widget */
+.contact-terminal {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  font-family: var(--font-mono);
+  font-size: .82rem;
+}
+.ct-bar {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  padding: .65rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.ct-bar .dot { width: 9px; height: 9px; }
+.ct-body {
+  padding: 1.5rem;
+  line-height: 2.2;
+}
+.ct-line { display: block; }
+.ct-p { color: var(--green); }
+.ct-o { color: var(--text-muted); }
+.ct-v { color: var(--accent); }
+
+/* ═══════════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════════ */
+footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 2rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  color: var(--text-muted);
+  position: relative;
+  z-index: 1;
+}
+footer a { color: var(--accent); }
+
+/* ═══════════════════════════════════════════════════════════
+   GLITCH EFFECT (on hover targets)
+═══════════════════════════════════════════════════════════ */
+.glitch {
+  position: relative;
+}
+.glitch:hover::before,
+.glitch:hover::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0; top: 0;
+  pointer-events: none;
+}
+.glitch:hover::before {
+  color: var(--accent);
+  animation: glitch-a .3s steps(2) infinite;
+  clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+}
+.glitch:hover::after {
+  color: #ff0080;
+  animation: glitch-b .3s steps(2) infinite;
+  clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+}
+@keyframes glitch-a {
+  0%{transform:translate(-2px,1px)} 50%{transform:translate(2px,-1px)} 100%{transform:translate(0)}
+}
+@keyframes glitch-b {
+  0%{transform:translate(2px,-1px)} 50%{transform:translate(-2px,1px)} 100%{transform:translate(0)}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ANIMATIONS (intersection observer)
+═══════════════════════════════════════════════════════════ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CYBER BACKGROUND & ENHANCED ANIMATIONS
+═══════════════════════════════════════════════════════════ */
+
+/* Scan line overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,212,255,.015) 2px,
+    rgba(0,212,255,.015) 4px
+  );
+  pointer-events: none;
+  z-index: 0;
+  animation: scanlines 8s linear infinite;
+}
+@keyframes scanlines {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100px; }
+}
+
+/* Glitch-flicker on hero heading */
+@keyframes flicker {
+  0%,95%,97%,100% { opacity: 1; }
+  96% { opacity: .4; }
+  96.5% { opacity: 1; }
+  98% { opacity: .6; }
+}
+.hero-h1 { animation: flicker 6s ease-in-out infinite; }
+
+/* Enhanced terminal typing glow */
+.terminal { 
+  animation: terminal-glow 4s ease-in-out infinite;
+}
+@keyframes terminal-glow {
+  0%,100% { box-shadow: 0 0 40px rgba(0,212,255,.08), 0 40px 80px rgba(0,0,0,.4); }
+  50%      { box-shadow: 0 0 80px rgba(0,212,255,.18), 0 40px 80px rgba(0,0,0,.4); }
+}
+
+/* Neon corner accent on section titles */
+.section-title::before {
+  content: '';
+  position: absolute;
+  top: -8px; left: 0;
+  width: 3px; height: 3px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* Floating hex grid particles via pseudo-element */
+#hero::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 400px; height: 400px;
+  background: 
+    radial-gradient(circle at 80% 20%, rgba(0,255,136,.04) 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, rgba(0,212,255,.06) 0%, transparent 50%);
+  pointer-events: none;
+  animation: orb-drift 12s ease-in-out infinite alternate;
+}
+@keyframes orb-drift {
+  0%   { transform: translate(0,0) rotate(0deg); }
+  100% { transform: translate(-30px, 20px) rotate(5deg); }
+}
+
+/* Pulsing border on skill cards on hover */
+@keyframes border-pulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(0,212,255,0); }
+  50%     { box-shadow: 0 0 0 2px rgba(0,212,255,.25); }
+}
+.skill-card:hover { animation: border-pulse 1.5s ease infinite; }
+
+/* Profile card hacking flicker */
+@keyframes profile-scan {
+  0%,100% { border-color: var(--accent); }
+  50%     { border-color: var(--green); box-shadow: 0 0 20px rgba(0,255,136,.2); }
+}
+.profile-card:hover { animation: profile-scan 1s ease infinite; }
+
+/* Stat cards counter glow */
+.stat-card .num { text-shadow: 0 0 20px rgba(0,212,255,.5); }
+
+/* Contact terminal cursor blink enhanced */
+.cursor {
+  display: inline-block;
+  width: 8px; height: 1em;
+  background: var(--accent);
+  animation: blink .65s step-end infinite;
+  vertical-align: text-bottom;
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* Noise texture overlay on cards */
+.skill-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s;
+}
+.skill-card:hover::after { opacity: 1; }
+
+</style>
+</head>
+
+<body>
+<!-- ══════════════ CYBER BG CANVAS ══════════════ -->
+<canvas id="cyber-bg" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.55;"></canvas>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-logo">BLU3<span>N0IR</span></div>
+  <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" id="nav-toggle">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="nav-links" role="list">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Arsenal</a></li>
+    <li><a href="#profiles">Battleground</a></li>
+    
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span id="status-dot" style="color:var(--green)">● ONLINE</span>
+        </div>
+
+        <h1 class="hero-h1">Hi, I am <span style="color:var(--accent)">Muhammad.</span></h1>
+
+        <div class="hero-alias">
+          <span style="color:var(--text-muted)">aka </span>
+          <span id="typed-alias" class="glitch" data-text="BLU3N0IR"></span>
+          <span class="cursor"></span>
+        </div>
+
+        <p class="hero-sub">
+          <strong>Cyber Security Student</strong> & Aspiring Ethical Hacker.<br>
+          Exploring the frontier where defence meets offence —<br>one packet at a time.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#skills" class="btn-primary">
+            <span>⚡</span> View My Arsenal
+          </a>
+          <a href="#contact" class="btn-outline">
+            <span>→</span> Contact Me
+          </a>
+        </div>
+      </div>
+
+      <!-- Terminal window -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <div class="dot dot-r"></div>
+            <div class="dot dot-y"></div>
+            <div class="dot dot-g"></div>
+            <div class="terminal-title">blu3noir@kali — zsh</div>
+          </div>
+          <div class="terminal-body">
+            <div><span class="t-prompt">┌──(blu3noir㉿kali)-[~]</span></div>
+            <div><span class="t-prompt">└─$</span> <span class="t-cmd">whoami</span></div>
+            <div class="t-out">Muhammad · BLU3N0IR</div>
+            <div>&nbsp;</div>
+            <div><span class="t-prompt">└─$</span> <span class="t-cmd">cat role.txt</span></div>
+            <div class="t-accent">Cyber Security Student</div>
+            <div class="t-accent">Ethical Hacker (in training)</div>
+            <div>&nbsp;</div>
+            <div><span class="t-prompt">└─$</span> <span class="t-cmd">nmap -sV target</span></div>
+            <div class="t-out">Scanning...</div>
+            <div class="t-amber">PORT    STATE  SERVICE</div>
+            <div class="t-amber">22/tcp  open   ssh</div>
+            <div class="t-amber">80/tcp  open   http</div>
+            <div>&nbsp;</div>
+            <div><span class="t-prompt">└─$</span> <span class="t-cmd">_</span><span class="cursor" style="background:var(--accent)"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">Scroll</div>
+</section>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text fade-up">
+        <div class="section-tag">// root@about</div>
+        <h2 class="section-title">About Me</h2>
+        <p>
+          I am a second-year <strong>B.Tech Computer Science & Engineering (Cyber Security)</strong> student at
+          <strong>B.S. Abdur Rahman Crescent Institute of Science and Technology</strong>.
+        </p>
+        <p>
+          I specialise in <strong>network defence</strong>, <strong>offensive security</strong>, and
+          <strong>system administration</strong> — constantly bridging the gap between theory and
+          real-world attack and defence scenarios.
+        </p>
+        <p>
+          My journey started with curiosity about how systems break. Today that curiosity fuels my
+          pursuit of certifications, CTF challenges, and bug bounty reconnaissance to become a
+          well-rounded security professional.
+        </p>
+      </div>
+
+      <div class="fade-up" style="transition-delay:.15s">
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="num">2nd</div>
+            <div class="label">Year B.Tech CSE</div>
+          </div>
+          <div class="stat-card">
+            <div class="num">3+</div>
+            <div class="label">Cyber Platforms</div>
+          </div>
+          <div class="stat-card">
+            <div class="num">5+</div>
+            <div class="label">Tools Mastered</div>
+          </div>
+          <div class="stat-card">
+            <div class="num">∞</div>
+            <div class="label">Packets Analysed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SKILLS ══════════════ -->
+<section id="skills">
+  <div class="container">
+    <div class="section-tag">// ls -la ~/tools</div>
+    <h2 class="section-title">Skills & Arsenal</h2>
+    <div class="skills-grid">
+
+      <div class="skill-card fade-up">
+        <span class="skill-icon">🗺️</span>
+        <div class="skill-name">Nmap</div>
+        <div class="skill-category">Network Recon</div>
+        <p class="skill-desc">Host discovery, port scanning, service/version detection and OS fingerprinting. The first tool deployed in any engagement.</p>
+        <div class="skill-bar"><div class="skill-bar-fill" style="--w:.85" data-width=".85"></div></div>
+      </div>
+
+      <div class="skill-card fade-up" style="transition-delay:.08s">
+        <span class="skill-icon">🦈</span>
+        <div class="skill-name">Wireshark</div>
+        <div class="skill-category">Packet Analysis</div>
+        <p class="skill-desc">Deep packet inspection, protocol dissection and traffic analysis. Fluent in reading pcap files and identifying anomalies.</p>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width=".80"></div></div>
+      </div>
+
+      <div class="skill-card fade-up" style="transition-delay:.16s">
+        <span class="skill-icon">📡</span>
+        <div class="skill-name">Termshark</div>
+        <div class="skill-category">CLI Packet Analysis</div>
+        <p class="skill-desc">Terminal-based Wireshark alternative — essential for headless servers and remote sessions where a GUI is unavailable.</p>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width=".72"></div></div>
+      </div>
+
+      <div class="skill-card fade-up" style="transition-delay:.24s">
+        <span class="skill-icon">💀</span>
+        <div class="skill-name">Metasploit</div>
+        <div class="skill-category">Exploitation Framework</div>
+        <p class="skill-desc">Rapid exploit development, payload generation, post-exploitation modules and auxiliary scanners for authorised testing.</p>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width=".70"></div></div>
+      </div>
+
+      <div class="skill-card fade-up" style="transition-delay:.32s">
+        <span class="skill-icon">🌐</span>
+        <div class="skill-name">Network Fundamentals</div>
+        <div class="skill-category">Core Knowledge</div>
+        <p class="skill-desc">TCP/IP stack, OSI model, subnetting, DNS, DHCP, routing protocols and firewall rules — the bedrock of every engagement.</p>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width=".88"></div></div>
+      </div>
+
+      <div class="skill-card fade-up" style="transition-delay:.40s">
+        <span class="skill-icon">🔒</span>
+        <div class="skill-name">Linux Administration</div>
+        <div class="skill-category">System Administration</div>
+        <p class="skill-desc">Kali Linux, file permissions, cron jobs, service management, hardening and bash scripting for automation.</p>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width=".78"></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ PROFILES ══════════════ -->
+<section id="profiles">
+  <div class="container">
+    <div class="section-tag">// cat /etc/battlegrounds</div>
+    <h2 class="section-title">Cyber Profiles</h2>
+    <div class="profiles-grid">
+
+      <a class="profile-card fade-up"
+         href="https://app.hackthebox.com/profile/BLU3N0IR"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Hack The Box profile">
+        <div class="profile-platform">Hack The Box</div>
+        <div class="profile-name">HTB</div>
+        <div class="profile-handle">@BLU3N0IR · Active</div>
+        <div class="profile-arrow">↗</div>
+      </a>
+
+      <a class="profile-card fade-up" style="transition-delay:.1s"
+         href="https://tryhackme.com/p/BLU3N0IR"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="TryHackMe profile">
+        <div class="profile-platform">TryHackMe</div>
+        <div class="profile-name">THM</div>
+        <div class="profile-handle">@BLU3N0IR · Learning</div>
+        <div class="profile-arrow">↗</div>
+      </a>
+
+      <a class="profile-card fade-up" style="transition-delay:.2s"
+         href="https://bugcrowd.com/BLU3N0IR"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Bugcrowd profile">
+        <div class="profile-platform">Bugcrowd</div>
+        <div class="profile-name">Bug Bounty</div>
+        <div class="profile-handle">@BLU3N0IR · Hunting</div>
+        <div class="profile-arrow">↗</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="fade-up">
+        <div class="section-tag">// ping muhammad</div>
+        <h2 class="section-title">Contact</h2>
+        <p class="contact-blurb">
+          Open to collaboration, mentorship, CTF teams, and internship opportunities
+          in the cybersecurity space. Drop a message — I respond to every genuine inquiry.
+        </p>
+
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:muhammad0258c@gmail.com" aria-label="Email">
+            <span class="contact-link-icon">✉️</span>
+            <div>
+              <span class="contact-link-label">Email</span>
+              <span class="contact-link-val">muhammad0258c@gmail.com</span>
+            </div>
+          </a>
+
+          <a class="contact-link" href="https://instagram.com/_blue_hawk0"
+             target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <span class="contact-link-icon">📸</span>
+            <div>
+              <span class="contact-link-label">Instagram</span>
+              <span class="contact-link-val">@_blue_hawk0</span>
+            </div>
+          </a>
+
+          <a class="contact-link" href="https://github.com/muh4mmad0"
+             target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <span class="contact-link-icon">💻</span>
+            <div>
+              <span class="contact-link-label">GitHub</span>
+              <span class="contact-link-val">github.com/muh4mmad0</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Terminal widget -->
+      <div class="fade-up" style="transition-delay:.15s" aria-hidden="true">
+        <div class="contact-terminal">
+          <div class="ct-bar">
+            <div class="dot dot-r"></div>
+            <div class="dot dot-y"></div>
+            <div class="dot dot-g"></div>
+          </div>
+          <div class="ct-body">
+            <span class="ct-line"><span class="ct-p">$</span> <span class="ct-o">contact --resolve muhammad</span></span>
+            <span class="ct-line">&nbsp;</span>
+            <span class="ct-line"><span class="ct-o">email</span>    → <span class="ct-v">muhammad0258c@gmail.com</span></span>
+            <span class="ct-line"><span class="ct-o">instagram</span>→ <span class="ct-v">@_blue_hawk0</span></span>
+            <span class="ct-line"><span class="ct-o">github</span>   → <span class="ct-v">github.com/muh4mmad0</span></span>
+            <span class="ct-line"><span class="ct-o">htb</span>      → <span class="ct-v">BLU3N0IR</span></span>
+            <span class="ct-line">&nbsp;</span>
+            <span class="ct-line"><span class="ct-p">$</span> <span class="ct-o">status --check</span></span>
+            <span class="ct-line"><span style="color:var(--green)">● OPEN TO OPPORTUNITIES</span></span>
+            <span class="ct-line"><span class="ct-p">$</span> <span class="cursor" style="background:var(--accent)"></span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <p>
+    <span style="color:var(--accent)">BLU3N0IR</span> ·
+    Crafted with intent &amp; coffee ·
+    <a href="/blu3-admin/login.php" style="color:var(--text-faint);font-size:.65rem">⚙</a>
+  </p>
+  <p style="margin-top:.5rem;font-size:.65rem;color:var(--text-faint)">
+    "The quieter you become, the more you can hear." — Kali Linux motto
+  </p>
+</footer>
+
+<!-- ══════════════ JAVASCRIPT ══════════════ -->
+<script>
+(function () {
+  'use strict';
+
+  /* ── Nav scroll shadow ────────────────────────────── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  /* ── Mobile nav toggle ────────────────────────────── */
+  const toggle = document.getElementById('nav-toggle');
+  const links  = document.getElementById('nav-links');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => links.classList.remove('open'));
+  });
+
+  /* ── Typing animation for alias ──────────────────── */
+  const alias  = 'BLU3N0IR';
+  const target = document.getElementById('typed-alias');
+  if (target) {
+    target.textContent = '';
+    let i = 0;
+    const type = () => {
+      if (i < alias.length) {
+        target.textContent += alias[i++];
+        setTimeout(type, 100 + Math.random() * 60);
+      }
+    };
+    setTimeout(type, 600);
+  }
+
+  /* ── Intersection Observer — fade-up + skill bars ── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('visible');
+      // Animate skill bars
+      entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+        bar.style.transform = `scaleX(${parseFloat(bar.dataset.width) || 1})`;
+      });
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-up, .skill-card').forEach(el => observer.observe(el));
+
+
+  /* certificates section removed */
+
+
+
+
+  /* ── Cyber Matrix Background Canvas ─────────────────── */
+  (function() {
+    const canvas = document.getElementById('cyber-bg');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    
+    let W, H, cols, drops;
+    const CHAR_SIZE = 13;
+    const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+    const charArr = chars.split('');
+    
+    function init() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      cols = Math.floor(W / CHAR_SIZE);
+      drops = Array.from({length: cols}, () => Math.random() * -H / CHAR_SIZE);
+    }
+    
+    function draw() {
+      ctx.fillStyle = 'rgba(6,9,15,0.05)';
+      ctx.fillRect(0, 0, W, H);
+      
+      for (let i = 0; i < cols; i++) {
+        const char = charArr[Math.floor(Math.random() * charArr.length)];
+        const y = drops[i] * CHAR_SIZE;
+        
+        // Lead character (bright)
+        ctx.font = CHAR_SIZE + 'px "Fira Code", monospace';
+        ctx.fillStyle = 'rgba(0,255,136,0.9)';
+        ctx.fillText(char, i * CHAR_SIZE, y);
+        
+        // Trail characters
+        const trail = charArr[Math.floor(Math.random() * charArr.length)];
+        ctx.fillStyle = 'rgba(0,212,255,0.3)';
+        ctx.fillText(trail, i * CHAR_SIZE, y - CHAR_SIZE);
+        
+        if (y > H && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i] += 0.5;
+      }
+    }
+    
+    init();
+    window.addEventListener('resize', init);
+    setInterval(draw, 50);
+    
+    // Also draw horizontal scan line
+    let scanY = 0;
+    function drawScan() {
+      const scanCanvas = document.getElementById('cyber-bg');
+      // Scan line drawn on same canvas
+      requestAnimationFrame(drawScan);
+    }
+  })();
+
+  /* ── Glitch on hero alias ─────────────────── */
+  (function() {
+    const el = document.getElementById('typed-alias');
+    if (!el) return;
+    function glitch() {
+      const orig = el.dataset.text || 'BLU3N0IR';
+      const glitchChars = '!@#$%^&*01';
+      let output = '';
+      for (let i = 0; i < orig.length; i++) {
+        if (Math.random() < 0.1) {
+          output += glitchChars[Math.floor(Math.random() * glitchChars.length)];
+        } else {
+          output += orig[i];
+        }
+      }
+      el.textContent = output;
+      setTimeout(() => { el.textContent = orig; }, 80);
+    }
+    setInterval(glitch, 3000 + Math.random() * 2000);
+  })();
+
+})();
+</script>
+</body>
+</html>
